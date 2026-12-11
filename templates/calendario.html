@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% set active_page = "calendario" %}
+
+{% block title %}Calendario Escolar - TutorConecta{% endblock %}
+
+{% block extra_css %}
+<style>
+    .calendar-wrapper { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .calendar-card { background: white; padding: 24px; border-radius: 12px; width: 100%; max-width: 560px; box-shadow: 0 2px 8px rgba(18,63,120,0.06); }
+    .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .calendar-header button { background: #347FE3; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .calendar-header button:hover { background: #123F78; }
+    .calendar-header h3 { color: #123F78; font-size: 16px; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
+    .calendar-day-name { font-size: 12px; font-weight: 600; color: #123F78; padding-bottom: 6px; }
+    .calendar-day { padding: 10px 0; font-size: 13px; color: #333; border-radius: 6px; background-color: #f9fbfd; }
+    .calendar-day.hoy { border: 2px solid #123F78; font-weight: 600; }
+    .calendar-day.tiene-evento {
+        background-color: #347FE3 !important;
+        color: white !important;
+        font-weight: 600;
+        box-shadow: 0 2px 5px rgba(52, 127, 227, 0.4);
+        cursor: help;
+    }
+    .list-card { background: white; padding: 22px; border-radius: 12px; width: 100%; max-width: 560px; box-shadow: 0 2px 8px rgba(18,63,120,0.06); }
+    .evento-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 13px; gap: 10px; flex-wrap: wrap; }
+    .aviso-fecha-js { color: #721c24; background: #f8d7da; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 10px; display: none; }
+    .badge-estado { font-size: 11px; background: #fff3cd; color: #856404; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+    .badge-pasado { font-size: 11px; background: #e2e8f0; color: #475569; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+</style>
+{% endblock %}
+
+{% block content %}
+    <h2>Calendario de Eventos Escolares</h2>
+
+    {% if tipo in ['Administrativo', 'Docente'] %}
+    <div class="card form-grid" style="max-width: 560px; margin: 0 auto 20px auto;">
+        <h3 style="color: #123F78; font-size: 15px; margin-bottom: 12px;">Agregar Evento al Calendario</h3>
+        <form method="POST" action="{{ url_for('calendario') }}" onsubmit="return validarFechaFormulario()">
+            <input type="hidden" name="accion" value="crear">
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Nombre del Evento:</label>
+            <input type="text" name="evento" placeholder="Ej. Junta de padres / Entrega de boletas" required>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Fecha del Evento (solo lunes a viernes, hoy o futuro):</label>
+            <input type="date" id="fecha_evento_input" name="fecha" min="{{ fecha_hoy }}" value="{{ fecha_hoy }}" onchange="verificarFechaEvento()" required>
+            <div id="aviso_fecha_evento" class="aviso-fecha-js"></div>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Estado:</label>
+            <select name="estado">
+                <option value="Pendiente">Pendiente</option>
+                <option value="Confirmado">Confirmado</option>
+                <option value="Realizado">Realizado</option>
+            </select>
+
+            <button type="submit" class="btn btn-dark">Agregar Evento</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div class="calendar-wrapper">
+        <div class="calendar-card">
+            <div class="calendar-header">
+                <button type="button" onclick="cambiarMes(-1)">❮</button>
+                <h3 id="mes-anio-titulo"></h3>
+                <button type="button" onclick="cambiarMes(1)">❯</button>
+            </div>
+            <div class="calendar-grid">
+                <div class="calendar-day-name">Lun</div>
+                <div class="calendar-day-name">Mar</div>
+                <div class="calendar-day-name">Mié</div>
+                <div class="calendar-day-name">Jue</div>
+                <div class="calendar-day-name">Vie</div>
+                <div class="calendar-day-name">Sáb</div>
+                <div class="calendar-day-name">Dom</div>
+            </div>
+            <div id="dias-grid" class="calendar-grid" style="margin-top: 5px;"
+                 data-eventos="{{ calendario | tojson | forceescape }}"
+                 data-hoy="{{ fecha_hoy }}">
+            </div>
+        </div>
+
+        <div class="list-card">
+            <h3 style="color: #123F78; font-size: 15px; margin-bottom: 10px;">Listado Oficial de Eventos</h3>
+            {% if calendario %}
+                {% for item in calendario %}
+                <div class="evento-item">
+                    <div>
+                        <span style="display:inline-block; width:8px; height:8px; background-color:#347FE3; border-radius:50%; margin-right:6px;"></span>
+                        <b>{{ item.fecha }}</b> - {{ item.evento }}
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        {% if item.fecha < fecha_hoy %}
+                            <span class="badge-pasado">Ya pasó</span>
+                        {% else %}
+                            <span class="badge-estado">{{ item.estado }}</span>
+                        {% endif %}
+
+                        {% if tipo in ['Administrativo', 'Docente'] %}
+                        <form method="POST" action="{{ url_for('calendario') }}" style="display: inline;">
+                            <input type="hidden" name="accion" value="eliminar">
+                            <input type="hidden" name="evento_id" value="{{ item.id }}">
+                            <button type="submit" class="btn-delete">Quitar</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: #777; font-size: 13px;">No hay eventos agendados aún.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const gridEl = document.getElementById("dias-grid");
+    const eventosLista = JSON.parse(gridEl.dataset.eventos || "[]");
+    const hoyStr = gridEl.dataset.hoy || "";
+    const partesHoy = hoyStr.split("-");
+    let fechaActual = (partesHoy.length === 3)
+        ? new Date(parseInt(partesHoy[0], 10), parseInt(partesHoy[1], 10) - 1, 1)
+        : new Date();
+
+    const nombresMeses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+    function verificarFechaEvento() {
+        const inp = document.getElementById("fecha_evento_input");
+        const aviso = document.getElementById("aviso_fecha_evento");
+        if (!inp || !aviso) return true;
+
+        const val = inp.value;
+        if (!val) return false;
+
+        if (val < hoyStr) {
+            aviso.innerText = "Ese día ya pasó. Registra una fecha actual o futura.";
+            aviso.style.display = "block";
+            return false;
+        }
+
+        const fechaObj = new Date(val + "T00:00:00");
+        const diaSem = fechaObj.getDay();
+        if (diaSem === 0 || diaSem === 6) {
+            aviso.innerText = "No se pueden registrar eventos en sábado o domingo (días no escolares).";
+            aviso.style.display = "block";
+            return false;
+        }
+
+        aviso.style.display = "none";
+        return true;
+    }
+
+    function validarFechaFormulario() {
+        return verificarFechaEvento();
+    }
+
+    function renderCalendar() {
+        const anio = fechaActual.getFullYear();
+        const mes = fechaActual.getMonth();
+        document.getElementById("mes-anio-titulo").innerText = nombresMeses[mes] + " " + anio;
+
+        gridEl.innerHTML = "";
+
+        let primerDiaIndex = new Date(anio, mes, 1).getDay();
+        primerDiaIndex = (primerDiaIndex === 0) ? 6 : primerDiaIndex - 1;
+        const totalDias = new Date(anio, mes + 1, 0).getDate();
+
+        for (let i = 0; i < primerDiaIndex; i++) {
+            gridEl.appendChild(document.createElement("div"));
+        }
+
+        for (let dia = 1; dia <= totalDias; dia++) {
+            const diaDiv = document.createElement("div");
+            diaDiv.className = "calendar-day";
+            diaDiv.innerText = dia;
+
+            const mesStr = String(mes + 1).padStart(2, "0");
+            const diaStr = String(dia).padStart(2, "0");
+            const fechaFormateada = `${anio}-${mesStr}-${diaStr}`;
+
+            if (fechaFormateada === hoyStr) {
+                diaDiv.classList.add("hoy");
+            }
+
+            const eventosDelDia = eventosLista.filter(e => e.fecha === fechaFormateada);
+            if (eventosDelDia.length > 0) {
+                diaDiv.classList.add("tiene-evento");
+                diaDiv.title = eventosDelDia.map(e => e.evento).join(" | ");
+            }
+
+            gridEl.appendChild(diaDiv);
+        }
+    }
+
+    function cambiarMes(direccion) {
+        fechaActual.setMonth(fechaActual.getMonth() + direccion);
+        renderCalendar();
+    }
+
+    renderCalendar();
+</script>
+{% endblock %}

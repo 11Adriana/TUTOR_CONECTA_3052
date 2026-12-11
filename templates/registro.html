@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta - TutorConecta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f0f4f8; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .card { background: white; padding: 35px; border-radius: 15px; box-shadow: 0 8px 24px rgba(18, 63, 120, 0.12); width: 100%; max-width: 500px; text-align: center; }
+        h2 { color: #123F78; font-size: 22px; margin-bottom: 5px; }
+        p { color: #777; font-size: 13px; margin-bottom: 20px; }
+        .input-group { width: 100%; margin-bottom: 12px; text-align: left; }
+        .input-group label { font-size: 12px; font-weight: 600; color: #123F78; display: block; margin-bottom: 4px; }
+        .input-group input, .input-group select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; outline: none; }
+        .btn { width: 100%; padding: 12px; background-color: #347FE3; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+        .btn:hover { background-color: #123F78; }
+        .alert-error { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 8px; font-size: 12px; margin-bottom: 14px; }
+        .alert-success { background: #d4edda; color: #155724; padding: 10px; border-radius: 8px; font-size: 12px; margin-bottom: 14px; }
+        .hijo-box { background: #f8fafd; padding: 12px; border-radius: 8px; border: 1px dashed #347FE3; margin-bottom: 12px; }
+        .hijo-item { margin-top: 10px; border-top: 1px solid #ddd; padding-top: 8px; }
+        .oculto { display: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Crear Cuenta</h2>
+        <p>Regístrate para acceder a TutorConecta</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('registro') }}">
+            <div class="input-group">
+                <label>Nombre Completo:</label>
+                <input type="text" name="nombre" placeholder="Ej. Roberto Gomez" required>
+            </div>
+
+            <div class="input-group">
+                <label>Correo Electrónico:</label>
+                <input type="email" name="correo" placeholder="ejemplo@correo.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Contraseña:</label>
+                <input type="password" name="password" minlength="3" placeholder="Mínimo 3 caracteres" required>
+            </div>
+
+            <div class="input-group">
+                <label>Tipo de Usuario (Rol):</label>
+                <select name="tipo" id="tipo_select" onchange="toggleHijoInput()" required>
+                    <option value="Alumno">Alumno</option>
+                    <option value="Padre de familia">Padre de familia / Tutor</option>
+                </select>
+            </div>
+
+            <div class="input-group" id="grupo_general_group">
+                <label>Grupo Escolar:</label>
+                <select name="grupo">
+                    {% for g in grupos_disponibles %}
+                        {% if g == '305' %}
+                        <option value="{{ g }}" selected>Grupo {{ g }}</option>
+                        {% else %}
+                        <option value="{{ g }}">Grupo {{ g }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div id="hijo_group" class="hijo-box oculto">
+                <div class="input-group">
+                    <label>¿Cuántos hijos tiene inscritos?</label>
+                    <select name="num_hijos" id="num_hijos_select" onchange="actualizarCantidadHijos()">
+                        <option value="1" selected>1 Hijo</option>
+                        <option value="2">2 Hijos</option>
+                        <option value="3">3 Hijos</option>
+                    </select>
+                </div>
+
+                {% for i in [1, 2, 3] %}
+                <div id="hijo_{{ i }}_container" class="hijo-item {% if i > 1 %}oculto{% endif %}">
+                    <div class="input-group">
+                        <label>Nombre del Hijo(a) {{ i }}:</label>
+                        <input type="text" id="input_hijo_{{ i }}" name="hijo_{{ i }}" placeholder="Ej. Nombre Apellido">
+                    </div>
+                    <div class="input-group">
+                        <label>Grupo del Hijo(a) {{ i }}:</label>
+                        <select name="grupo_hijo_{{ i }}">
+                            {% for g in grupos_disponibles %}
+                                {% if g == '305' %}
+                                <option value="{{ g }}" selected>Grupo {{ g }}</option>
+                                {% else %}
+                                <option value="{{ g }}">Grupo {{ g }}</option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn">Registrar Cuenta</button>
+        </form>
+
+        <a href="{{ url_for('login') }}" style="display: inline-block; margin-top: 15px; color: #347FE3; font-size: 13px; text-decoration: none;">Volver al inicio de sesión</a>
+    </div>
+
+    <script>
+        function toggleHijoInput() {
+            var rol = document.getElementById("tipo_select").value;
+            var hijoBox = document.getElementById("hijo_group");
+            var grupoGenBox = document.getElementById("grupo_general_group");
+
+            if (rol === "Padre de familia") {
+                hijoBox.classList.remove("oculto");
+                grupoGenBox.classList.add("oculto");
+                actualizarCantidadHijos();
+            } else {
+                hijoBox.classList.add("oculto");
+                grupoGenBox.classList.remove("oculto");
+                for (var i = 1; i <= 3; i++) {
+                    document.getElementById("input_hijo_" + i).required = false;
+                }
+            }
+        }
+
+        function actualizarCantidadHijos() {
+            var cantidad = parseInt(document.getElementById("num_hijos_select").value, 10);
+            for (var i = 1; i <= 3; i++) {
+                var cont = document.getElementById("hijo_" + i + "_container");
+                var inp = document.getElementById("input_hijo_" + i);
+                if (cantidad >= i) {
+                    cont.classList.remove("oculto");
+                    inp.required = true;
+                } else {
+                    cont.classList.add("oculto");
+                    inp.required = false;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

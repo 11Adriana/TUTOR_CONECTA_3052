@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% set active_page = "avisos" %}
+
+{% block title %}Avisos Escolares - TutorConecta{% endblock %}
+
+{% block content %}
+    <h2>Avisos Escolares</h2>
+
+    {% if tipo == 'Administrativo' %}
+    <div class="card form-grid">
+        <h3 style="color: #123F78; font-size: 15px; margin-bottom: 10px;">Publicar Nuevo Aviso (HU-08)</h3>
+        <form method="POST" action="{{ url_for('avisos') }}">
+            <input type="hidden" name="accion" value="crear">
+            <input type="text" name="titulo" placeholder="Título del aviso" required>
+            <textarea name="contenido" rows="3" placeholder="Redacta el aviso escolar..." required></textarea>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Vincular al Calendario (Opcional, solo lunes a viernes):</label>
+            <input type="date" name="fecha_evento" min="{{ fecha_hoy }}" style="margin-top: 4px;">
+
+            <button type="submit" class="btn btn-dark">Publicar Aviso</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <form method="GET" action="{{ url_for('avisos') }}" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+        <input type="text" name="q" value="{{ busqueda if busqueda else '' }}" placeholder="Buscar aviso por palabra clave..." style="flex: 1; min-width: 220px;">
+        <button type="submit" class="btn">Buscar</button>
+        {% if busqueda %}
+        <a href="{{ url_for('avisos') }}" class="btn btn-dark">Limpiar</a>
+        {% endif %}
+    </form>
+
+    <div>
+        {% if avisos %}
+            {% for aviso in avisos %}
+            <div class="card" style="display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 12px;">
+                <div>
+                    <h4 style="color: #123F78; font-size: 14px; font-weight: 600; margin-bottom: 4px;">{{ aviso.titulo }}</h4>
+                    <p style="color: #555; font-size: 13px;">{{ aviso.contenido }}</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 11px; color: #888;">Por: {{ aviso.get('emisor', 'Dirección') }}</span>
+                    {% if tipo == 'Administrativo' %}
+                    <form method="POST" action="{{ url_for('avisos') }}">
+                        <input type="hidden" name="accion" value="eliminar">
+                        <input type="hidden" name="aviso_id" value="{{ aviso.id }}">
+                        <button type="submit" class="btn-delete">Quitar</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="card">
+                <p style="color: #777; font-size: 13px;">No se encontraron avisos escolares.</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

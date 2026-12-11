@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+{% set active_page = "usuarios" %}
+
+{% block title %}Gestión de Usuarios - TutorConecta{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hijo-box { background: #f8fafd; padding: 14px; border-radius: 8px; border: 1px dashed #347FE3; margin-bottom: 12px; }
+    .hijo-item { margin-top: 10px; border-top: 1px solid #ddd; padding-top: 8px; }
+    .oculto { display: none; }
+</style>
+{% endblock %}
+
+{% block content %}
+    <h2>Gestión y Alta de Usuarios (Solo Administrativo)</h2>
+
+    <!-- 1. REGISTRAR NUEVO USUARIO (CUALQUIER ROL) -->
+    <div class="card form-grid">
+        <h3 style="color: #123F78; font-size: 15px; margin-bottom: 12px;">Registrar Nuevo Usuario</h3>
+        <form method="POST" action="{{ url_for('usuarios') }}">
+            <input type="hidden" name="accion" value="crear_usuario">
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Nombre Completo:</label>
+            <input type="text" name="nuevo_nombre" placeholder="Ej. Roberto Gomez" required>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Correo Electrónico:</label>
+            <input type="email" name="nuevo_correo" placeholder="correo@institucion.com" required>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Contraseña de acceso:</label>
+            <input type="password" name="nuevo_pass" minlength="3" placeholder="Mínimo 3 caracteres" required>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Tipo de Usuario (Rol):</label>
+            <select name="nuevo_tipo" id="nuevo_usuario_tipo" onchange="toggleCamposNuevoUsuario()" required>
+                <option value="Alumno">Alumno</option>
+                <option value="Padre de familia">Padre de familia / Tutor</option>
+                <option value="Docente">Docente</option>
+                <option value="Administrativo">Administrativo</option>
+            </select>
+
+            <div id="nuevo_grupo_box">
+                <label style="font-size: 12px; font-weight: 600; color: #123F78;">Grupo Escolar del Alumno:</label>
+                <select name="nuevo_grupo">
+                    {% for g in grupos_disponibles %}
+                        {% if g == '305' %}
+                        <option value="{{ g }}" selected>Grupo {{ g }}</option>
+                        {% else %}
+                        <option value="{{ g }}">Grupo {{ g }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div id="nuevo_materia_box" class="oculto">
+                <label style="font-size: 12px; font-weight: 600; color: #123F78;">Asignatura a impartir:</label>
+                <select name="nuevo_materia">
+                    {% for mat in materias_oficiales %}
+                    <option value="{{ mat }}">{{ mat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div id="nuevo_hijos_box" class="hijo-box oculto">
+                <label style="font-size: 12px; font-weight: 600; color: #123F78;">¿Cuántos hijos tiene inscritos?</label>
+                <select name="num_hijos" id="nuevo_num_hijos" onchange="actualizarCantidadHijosUsuario()">
+                    <option value="1" selected>1 Hijo</option>
+                    <option value="2">2 Hijos</option>
+                    <option value="3">3 Hijos</option>
+                </select>
+
+                {% for i in [1, 2, 3] %}
+                <div id="nuevo_hijo_{{ i }}_cont" class="hijo-item {% if i > 1 %}oculto{% endif %}">
+                    <label style="font-size: 12px; font-weight: 600; color: #123F78;">Nombre del Hijo(a) {{ i }}:</label>
+                    <input type="text" id="nuevo_input_hijo_{{ i }}" name="hijo_{{ i }}" placeholder="Ej. Nombre Apellido">
+
+                    <label style="font-size: 12px; font-weight: 600; color: #123F78;">Grupo del Hijo(a) {{ i }}:</label>
+                    <select name="grupo_hijo_{{ i }}">
+                        {% for g in grupos_disponibles %}
+                            {% if g == '305' %}
+                            <option value="{{ g }}" selected>Grupo {{ g }}</option>
+                            {% else %}
+                            <option value="{{ g }}">Grupo {{ g }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-dark">Dar de Alta Usuario</button>
+        </form>
+    </div>
+
+    <!-- 2. MODIFICAR USUARIO EXISTENTE -->
+    <div class="card form-grid">
+        <h3 style="color: #123F78; font-size: 15px; margin-bottom: 12px;">Modificar Datos, Grupo o Contraseña</h3>
+        <form method="POST" action="{{ url_for('usuarios') }}">
+            <input type="hidden" name="accion" value="editar">
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Correo del Usuario a Editar:</label>
+            <select name="correo_editar" id="correo_editar" onchange="autocompletarUsuario()" required>
+                {% for correo, datos in usuarios_db.items() %}
+                <option value="{{ correo }}"
+                        data-nombre="{{ datos.nombre }}"
+                        data-tipo="{{ datos.tipo }}"
+                        data-grupo="{{ datos.get('grupo', '305') }}"
+                        data-materia="{{ datos.get('materia') or '' }}">
+                    {{ correo }} ({{ datos.nombre }} - {{ datos.tipo }})
+                </option>
+                {% endfor %}
+            </select>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Nombre Completo:</label>
+            <input type="text" name="nuevo_nombre" id="edit_nombre" placeholder="Nombre completo" required>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Rol:</label>
+            <select name="nuevo_tipo" id="edit_tipo" onchange="toggleMateriaEditar()" required>
+                <option value="Padre de familia">Padre de familia</option>
+                <option value="Alumno">Alumno</option>
+                <option value="Docente">Docente</option>
+                <option value="Administrativo">Administrativo</option>
+            </select>
+
+            <div id="edit_materia_box" class="oculto">
+                <label style="font-size: 12px; font-weight: 600; color: #123F78;">Asignatura que imparte:</label>
+                <select name="nueva_materia" id="edit_materia">
+                    {% for mat in materias_oficiales %}
+                    <option value="{{ mat }}">{{ mat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Grupo Escolar:</label>
+            <select name="nuevo_grupo" id="edit_grupo">
+                {% for g in grupos_disponibles %}
+                <option value="{{ g }}">Grupo {{ g }}</option>
+                {% endfor %}
+                <option value="Multi">Multi (Tutor)</option>
+                <option value="Admin">Admin / N/A</option>
+            </select>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Nueva Contraseña (dejar vacío para no cambiar):</label>
+            <input type="password" name="nueva_pass" placeholder="Solo si deseas restablecer su contraseña">
+
+            <button type="submit" class="btn btn-dark">Actualizar Usuario</button>
+        </form>
+    </div>
+
+    <!-- 3. TABLA DE USUARIOS REGISTRADOS -->
+    <div class="card">
+        <h3 style="color: #123F78; font-size: 15px; margin-bottom: 12px;">Usuarios Registrados en el Sistema</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="text-align: left;">Correo</th>
+                        <th style="text-align: left;">Nombre</th>
+                        <th>Rol</th>
+                        <th>Grupo</th>
+                        <th style="text-align: left;">Materia / Hijos</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for correo, datos in usuarios_db.items() %}
+                    <tr>
+                        <td style="text-align: left;">{{ correo }}</td>
+                        <td style="text-align: left; font-weight: 600;">{{ datos.nombre }}</td>
+                        <td>{{ datos.tipo }}</td>
+                        <td>{{ datos.get('grupo', '-') }}</td>
+                        <td style="text-align: left; font-size: 12px; color: #555;">
+                            {% if datos.tipo == 'Docente' %}
+                                {{ datos.materia }}
+                            {% elif datos.tipo == 'Padre de familia' %}
+                                Hijos: {{ datos.get('hijos', []) | join(', ') }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if correo != correo_actual %}
+                            <form method="POST" action="{{ url_for('usuarios') }}" onsubmit="return confirm('¿Seguro que deseas eliminar esta cuenta?');" style="display: inline;">
+                                <input type="hidden" name="accion" value="eliminar">
+                                <input type="hidden" name="correo_eliminar" value="{{ correo }}">
+                                <button type="submit" class="btn-delete">Quitar</button>
+                            </form>
+                            {% else %}
+                            <span style="font-size: 11px; color: #888;">Tu sesión</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function toggleCamposNuevoUsuario() {
+        var tipo = document.getElementById("nuevo_usuario_tipo").value;
+        var grupoBox = document.getElementById("nuevo_grupo_box");
+        var materiaBox = document.getElementById("nuevo_materia_box");
+        var hijosBox = document.getElementById("nuevo_hijos_box");
+
+        grupoBox.classList.toggle("oculto", tipo !== "Alumno");
+        materiaBox.classList.toggle("oculto", tipo !== "Docente");
+        hijosBox.classList.toggle("oculto", tipo !== "Padre de familia");
+
+        if (tipo === "Padre de familia") {
+            actualizarCantidadHijosUsuario();
+        } else {
+            for (var i = 1; i <= 3; i++) {
+                document.getElementById("nuevo_input_hijo_" + i).required = false;
+            }
+        }
+    }
+
+    function actualizarCantidadHijosUsuario() {
+        var cantidad = parseInt(document.getElementById("nuevo_num_hijos").value, 10);
+        for (var i = 1; i <= 3; i++) {
+            var cont = document.getElementById("nuevo_hijo_" + i + "_cont");
+            var inp = document.getElementById("nuevo_input_hijo_" + i);
+            if (cantidad >= i) {
+                cont.classList.remove("oculto");
+                inp.required = true;
+            } else {
+                cont.classList.add("oculto");
+                inp.required = false;
+            }
+        }
+    }
+
+    function toggleMateriaEditar() {
+        var tipo = document.getElementById("edit_tipo").value;
+        document.getElementById("edit_materia_box").classList.toggle("oculto", tipo !== "Docente");
+    }
+
+    function autocompletarUsuario() {
+        var sel = document.getElementById("correo_editar");
+        var opt = sel.options[sel.selectedIndex];
+        if (!opt) return;
+        document.getElementById("edit_nombre").value = opt.getAttribute("data-nombre") || "";
+        document.getElementById("edit_tipo").value = opt.getAttribute("data-tipo") || "Alumno";
+        document.getElementById("edit_grupo").value = opt.getAttribute("data-grupo") || "305";
+        var mat = opt.getAttribute("data-materia");
+        if (mat) document.getElementById("edit_materia").value = mat;
+        toggleMateriaEditar();
+    }
+
+    toggleCamposNuevoUsuario();
+    autocompletarUsuario();
+</script>
+{% endblock %}

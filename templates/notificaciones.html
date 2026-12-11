@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set active_page = "notificaciones" %}
+
+{% block title %}Notificaciones - TutorConecta{% endblock %}
+
+{% block content %}
+    <h2>Centro de Notificaciones (HU-16)</h2>
+    <div>
+        {% if notificaciones %}
+            {% for n in notificaciones %}
+            <div class="card" style="margin-bottom: 12px;">
+                <span class="badge" style="background: #347FE3;">{{ n.tipo }}</span>
+                <p style="margin-top: 8px; font-size: 13px; color: #333;">{{ n.mensaje }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="card">
+                <p style="color: #777; font-size: 13px;">No tienes notificaciones nuevas por el momento.</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

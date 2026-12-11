@@ -1,0 +1,987 @@
+{
+    "usuarios": {
+        "jessi@correo.com": {
+            "password": "123",
+            "nombre": "Jessi",
+            "tipo": "Administrativo",
+            "materia": null,
+            "hijos": [],
+            "grupo": "Admin"
+        },
+        "ana@correo.com": {
+            "password": "123",
+            "nombre": "Ana",
+            "tipo": "Administrativo",
+            "materia": null,
+            "hijos": [],
+            "grupo": "Admin"
+        },
+        "zenaido@correo.com": {
+            "password": "123",
+            "nombre": "Zenaido",
+            "tipo": "Administrativo",
+            "materia": null,
+            "hijos": [],
+            "grupo": "Admin"
+        },
+        "josem@correo.com": {
+            "password": "123",
+            "nombre": "Prof. Jose M",
+            "tipo": "Docente",
+            "materia": "Geografia (GEO)",
+            "hijos": [],
+            "grupo": "305"
+        },
+        "fab@correo.com": {
+            "password": "123",
+            "nombre": "Prof. Fab",
+            "tipo": "Docente",
+            "materia": "Historia (HIS)",
+            "hijos": [],
+            "grupo": "305"
+        },
+        "rox@correo.com": {
+            "password": "123",
+            "nombre": "Profa. Rox",
+            "tipo": "Docente",
+            "materia": "Espanol (ESP)",
+            "hijos": [],
+            "grupo": "305"
+        },
+        "kas@correo.com": {
+            "password": "123",
+            "nombre": "Profa. Kas",
+            "tipo": "Docente",
+            "materia": "Ciencias (CIE)",
+            "hijos": [],
+            "grupo": "305"
+        },
+        "celene@correo.com": {
+            "password": "123",
+            "nombre": "Profa. Celene",
+            "tipo": "Docente",
+            "materia": "Matematicas (MAT)",
+            "hijos": [],
+            "grupo": "305"
+        },
+        "anayeli@correo.com": {
+            "password": "123",
+            "nombre": "Profa. Anayeli",
+            "tipo": "Docente",
+            "materia": "Artes (ART)",
+            "hijos": [],
+            "grupo": "305"
+        },
+        "ninive@correo.com": {
+            "password": "123",
+            "nombre": "Profa. Ninive",
+            "tipo": "Docente",
+            "materia": "Ingles (ING)",
+            "hijos": [],
+            "grupo": "305"
+        },
+        "justino@correo.com": {
+            "password": "123",
+            "nombre": "Prof. Justino",
+            "tipo": "Docente",
+            "materia": "Computacion (Comp)",
+            "hijos": [],
+            "grupo": "305"
+        },
+        "gilberto@correo.com": {
+            "password": "123",
+            "nombre": "Prof. Gilberto",
+            "tipo": "Docente",
+            "materia": "PEC",
+            "hijos": [],
+            "grupo": "305"
+        },
+        "josue@correo.com": {
+            "password": "123",
+            "nombre": "Prof. Josue",
+            "tipo": "Docente",
+            "materia": "Formacion Civica y Etica (FCE)",
+            "hijos": [],
+            "grupo": "305"
+        },
+        "maria@correo.com": {
+            "password": "123",
+            "nombre": "Maria Perez",
+            "tipo": "Alumno",
+            "materia": null,
+            "hijos": [
+                "Maria Perez"
+            ],
+            "grupo": "305"
+        },
+        "paola@correo.com": {
+            "password": "123",
+            "nombre": "Paola Salgado",
+            "tipo": "Alumno",
+            "materia": null,
+            "hijos": [
+                "Paola Salgado"
+            ],
+            "grupo": "302"
+        },
+        "juanlopez@correo.com": {
+            "password": "123",
+            "nombre": "Juan Lopez",
+            "tipo": "Alumno",
+            "materia": null,
+            "hijos": [
+                "Juan Lopez"
+            ],
+            "grupo": "305"
+        },
+        "analopez@correo.com": {
+            "password": "123",
+            "nombre": "Ana Lopez",
+            "tipo": "Alumno",
+            "materia": null,
+            "hijos": [
+                "Ana Lopez"
+            ],
+            "grupo": "302"
+        },
+        "tutorlopez@correo.com": {
+            "password": "123",
+            "nombre": "Maisie Lopez",
+            "tipo": "Padre de familia",
+            "materia": null,
+            "hijos": [
+                "Juan Lopez",
+                "Ana Lopez"
+            ],
+            "grupo": "Multi"
+        },
+        "mar@correo.com": {
+            "password": "123",
+            "nombre": "Mariana Salgado",
+            "tipo": "Alumno",
+            "materia": null,
+            "hijos": [
+                "Mariana Salgado"
+            ],
+            "grupo": "305"
+        },
+        "paolasalgado@correo.com": {
+            "password": "123",
+            "nombre": "Paola Salgado",
+            "tipo": "Alumno",
+            "materia": null,
+            "hijos": [
+                "Paola Salgado"
+            ],
+            "grupo": "302"
+        },
+        "tutorpaola@correo.com": {
+            "password": "123",
+            "nombre": "Paola Cuevas",
+            "tipo": "Padre de familia",
+            "materia": null,
+            "hijos": [
+                "Paola Salgado"
+            ],
+            "grupo": "Multi"
+        },
+        "cristianperez@correo.com": {
+            "password": "123",
+            "nombre": "Cristian Perez",
+            "tipo": "Alumno",
+            "materia": null,
+            "hijos": [
+                "Cristian Perez"
+            ],
+            "grupo": "301"
+        },
+        "emmanuel@correo.com": {
+            "password": "123",
+            "nombre": "Emmanuel Perez",
+            "tipo": "Padre de familia",
+            "materia": null,
+            "hijos": [
+                "Cristian Perez"
+            ],
+            "grupo": "Multi"
+        },
+        "juanchavez@correo.com": {
+            "password": "123",
+            "nombre": "Juan Chavez",
+            "tipo": "Alumno",
+            "materia": null,
+            "hijos": [
+                "Juan Chavez"
+            ],
+            "grupo": "304"
+        },
+        "adriana@correo.com": {
+            "password": "123",
+            "nombre": "Adriana",
+            "tipo": "Docente",
+            "materia": "Espanol (ESP)",
+            "hijos": [],
+            "grupo": "Admin"
+        }
+    },
+    "calificaciones": {
+        "Maria Perez": [
+            {
+                "materia": "Espanol (ESP)",
+                "p1": 9.0,
+                "p2": 8.5,
+                "p3": 9.0,
+                "promedio": 8.8,
+                "observacion": "Buen desempeno."
+            },
+            {
+                "materia": "Matematicas (MAT)",
+                "p1": 9.0,
+                "p2": 8.5,
+                "p3": 9.0,
+                "promedio": 8.8,
+                "observacion": "Buen desempeno."
+            },
+            {
+                "materia": "Ciencias (CIE)",
+                "p1": 9.0,
+                "p2": 8.5,
+                "p3": 9.0,
+                "promedio": 8.8,
+                "observacion": "Buen desempeno."
+            },
+            {
+                "materia": "Historia (HIS)",
+                "p1": 9.0,
+                "p2": 8.5,
+                "p3": 9.0,
+                "promedio": 8.8,
+                "observacion": "Buen desempeno."
+            },
+            {
+                "materia": "Ingles (ING)",
+                "p1": 9.0,
+                "p2": 8.5,
+                "p3": 9.0,
+                "promedio": 8.8,
+                "observacion": "Buen desempeno."
+            },
+            {
+                "materia": "Geografia (GEO)",
+                "p1": 9.0,
+                "p2": 8.5,
+                "p3": 9.0,
+                "promedio": 8.8,
+                "observacion": "Buen desempeno."
+            },
+            {
+                "materia": "Artes (ART)",
+                "p1": 9.0,
+                "p2": 8.5,
+                "p3": 9.0,
+                "promedio": 8.8,
+                "observacion": "Buen desempeno."
+            },
+            {
+                "materia": "Computacion (Comp)",
+                "p1": 9.0,
+                "p2": 8.5,
+                "p3": 9.0,
+                "promedio": 8.8,
+                "observacion": "Buen desempeno."
+            },
+            {
+                "materia": "PEC",
+                "p1": 9.0,
+                "p2": 8.5,
+                "p3": 9.0,
+                "promedio": 8.8,
+                "observacion": "Buen desempeno."
+            },
+            {
+                "materia": "Formacion Civica y Etica (FCE)",
+                "p1": 9.0,
+                "p2": 8.5,
+                "p3": 9.0,
+                "promedio": 8.8,
+                "observacion": "Buen desempeno."
+            },
+            {
+                "materia": "Educacion Fisica (EFI)",
+                "p1": 9.0,
+                "p2": 8.5,
+                "p3": 9.0,
+                "promedio": 8.8,
+                "observacion": "Buen desempeno."
+            }
+        ],
+        "Paola Salgado": [
+            {
+                "materia": "Espanol (ESP)",
+                "p1": 8.0,
+                "p2": 8.0,
+                "p3": 8.5,
+                "promedio": 8.2,
+                "observacion": "Regular."
+            },
+            {
+                "materia": "Matematicas (MAT)",
+                "p1": 8.0,
+                "p2": 8.0,
+                "p3": 8.5,
+                "promedio": 8.2,
+                "observacion": "Regular."
+            },
+            {
+                "materia": "Ciencias (CIE)",
+                "p1": 8.0,
+                "p2": 8.0,
+                "p3": 8.5,
+                "promedio": 8.2,
+                "observacion": "Regular."
+            },
+            {
+                "materia": "Historia (HIS)",
+                "p1": 8.0,
+                "p2": 8.0,
+                "p3": 8.5,
+                "promedio": 8.2,
+                "observacion": "Regular."
+            },
+            {
+                "materia": "Ingles (ING)",
+                "p1": 8.0,
+                "p2": 8.0,
+                "p3": 8.5,
+                "promedio": 8.2,
+                "observacion": "Regular."
+            },
+            {
+                "materia": "Geografia (GEO)",
+                "p1": 8.0,
+                "p2": 8.0,
+                "p3": 8.5,
+                "promedio": 8.2,
+                "observacion": "Regular."
+            },
+            {
+                "materia": "Artes (ART)",
+                "p1": 8.0,
+                "p2": 8.0,
+                "p3": 8.5,
+                "promedio": 8.2,
+                "observacion": "Regular."
+            },
+            {
+                "materia": "Computacion (Comp)",
+                "p1": 8.0,
+                "p2": 8.0,
+                "p3": 8.5,
+                "promedio": 8.2,
+                "observacion": "Regular."
+            },
+            {
+                "materia": "PEC",
+                "p1": 8.0,
+                "p2": 8.0,
+                "p3": 8.5,
+                "promedio": 8.2,
+                "observacion": "Regular."
+            },
+            {
+                "materia": "Formacion Civica y Etica (FCE)",
+                "p1": 8.0,
+                "p2": 8.0,
+                "p3": 8.5,
+                "promedio": 8.2,
+                "observacion": "Regular."
+            },
+            {
+                "materia": "Educacion Fisica (EFI)",
+                "p1": 8.0,
+                "p2": 8.0,
+                "p3": 8.5,
+                "promedio": 8.2,
+                "observacion": "Regular."
+            }
+        ],
+        "Juan Lopez": [
+            {
+                "materia": "Espanol (ESP)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Matematicas (MAT)",
+                "p1": 9.0,
+                "p2": 10.0,
+                "p3": 10.0,
+                "promedio": 9.7,
+                "observacion": "muy bien"
+            },
+            {
+                "materia": "Ciencias (CIE)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Historia (HIS)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Ingles (ING)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Geografia (GEO)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Artes (ART)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Computacion (Comp)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "PEC",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Formacion Civica y Etica (FCE)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Educacion Fisica (EFI)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            }
+        ],
+        "Ana Lopez": [
+            {
+                "materia": "Espanol (ESP)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Matematicas (MAT)",
+                "p1": 10.0,
+                "p2": 9.0,
+                "p3": 10.0,
+                "promedio": 9.7,
+                "observacion": "muy bien"
+            },
+            {
+                "materia": "Ciencias (CIE)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Historia (HIS)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Ingles (ING)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Geografia (GEO)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Artes (ART)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Computacion (Comp)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "PEC",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Formacion Civica y Etica (FCE)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Educacion Fisica (EFI)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            }
+        ],
+        "Mariana Salgado": [
+            {
+                "materia": "Espanol (ESP)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Matematicas (MAT)",
+                "p1": 9.0,
+                "p2": 9.0,
+                "p3": 10.0,
+                "promedio": 9.3,
+                "observacion": "muy buen desempeño"
+            },
+            {
+                "materia": "Ciencias (CIE)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Historia (HIS)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Ingles (ING)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Geografia (GEO)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Artes (ART)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Computacion (Comp)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "PEC",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Formacion Civica y Etica (FCE)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Educacion Fisica (EFI)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            }
+        ],
+        "Cristian Perez": [
+            {
+                "materia": "Espanol (ESP)",
+                "p1": 9.0,
+                "p2": 10.0,
+                "p3": 9.0,
+                "promedio": 9.3,
+                "observacion": ""
+            },
+            {
+                "materia": "Matematicas (MAT)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Ciencias (CIE)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Historia (HIS)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Ingles (ING)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Geografia (GEO)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Artes (ART)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Computacion (Comp)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "PEC",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Formacion Civica y Etica (FCE)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Educacion Fisica (EFI)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            }
+        ],
+        "Juan Chavez": [
+            {
+                "materia": "Espanol (ESP)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Matematicas (MAT)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Ciencias (CIE)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Historia (HIS)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Ingles (ING)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Geografia (GEO)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Artes (ART)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Computacion (Comp)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "PEC",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Formacion Civica y Etica (FCE)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            },
+            {
+                "materia": "Educacion Fisica (EFI)",
+                "p1": null,
+                "p2": null,
+                "p3": null,
+                "promedio": 0.0,
+                "observacion": ""
+            }
+        ]
+    },
+    "asistencias": [
+        {
+            "id": 1,
+            "alumno": "Paola Salgado",
+            "fecha": "2026-12-02",
+            "estado": "Retardo"
+        },
+        {
+            "id": 2,
+            "alumno": "Maria Perez",
+            "fecha": "2026-12-10",
+            "estado": "Retardo"
+        }
+    ],
+    "mensajes": {},
+    "fortalezas": {
+        "Juan Lopez": [
+            "Inteligente",
+            "Dedicado",
+            "estar mas al pendiente de mi hijo"
+        ],
+        "Paola Salgado": [
+            "Inteligente",
+            "Dedicado",
+            "estar mas al pendiente de mi hijo"
+        ]
+    },
+    "avisos": [
+        {
+            "id": 1,
+            "titulo": "NO HAY CLASES",
+            "contenido": "El dia de mañana no habra clases por reunion de maetros",
+            "emisor": "Zenaido"
+        }
+    ],
+    "tareas": [
+        {
+            "id": 1,
+            "materia": "Matematicas (MAT)",
+            "titulo": "GRAFICA",
+            "fecha_entrega": "2026-12-01",
+            "destinatario": "Ana Lopez",
+            "grupo_destino": "302",
+            "estado": "Por entregar"
+        },
+        {
+            "id": 2,
+            "materia": "Matematicas (MAT)",
+            "titulo": "GRAFICA",
+            "fecha_entrega": "2026-12-03",
+            "destinatario": "Ana Lopez",
+            "grupo_destino": "302",
+            "estado": "Por entregar"
+        },
+        {
+            "id": 3,
+            "materia": "Matematicas (MAT)",
+            "titulo": "GRAFICA",
+            "fecha_entrega": "2026-12-10",
+            "destinatario": "Grupo General",
+            "grupo_destino": "Todos",
+            "estado": "Por entregar"
+        }
+    ],
+    "calendario": [
+        {
+            "id": 3,
+            "evento": "Examen de matematicas",
+            "fecha": "2026-12-02",
+            "estado": "Pendiente"
+        },
+        {
+            "id": 5,
+            "evento": "Examen de matematicas",
+            "fecha": "2026-12-07",
+            "estado": "Pendiente"
+        },
+        {
+            "id": 6,
+            "evento": "junta de padres",
+            "fecha": "2026-12-03",
+            "estado": "Pendiente"
+        },
+        {
+            "id": 7,
+            "evento": "NO HAY CLASES",
+            "fecha": "2026-12-18",
+            "estado": "Pendiente"
+        }
+    ],
+    "reportes": [
+        {
+            "id": 1,
+            "alumno": "Paola Salgado",
+            "docente": "Profa. Celene",
+            "materia": "Matematicas (MAT)",
+            "motivo": "uso del celular",
+            "compromiso": "Pendiente de compromiso del tutor.",
+            "fecha": "2026-12-01"
+        },
+        {
+            "id": 2,
+            "alumno": "Ana Lopez",
+            "docente": "Profa. Celene",
+            "materia": "Matematicas (MAT)",
+            "motivo": "comiendo ne clase",
+            "compromiso": "MI compromiso es mandar a mi hija desayunada",
+            "fecha": "2026-12-01"
+        },
+        {
+            "id": 3,
+            "alumno": "Paola Salgado",
+            "docente": "Prof. Jose M",
+            "materia": "Geografia (GEO)",
+            "motivo": "consumió alcohol",
+            "compromiso": "MI compromiso es poner mas atencion a mi hija",
+            "fecha": "2026-12-02"
+        },
+        {
+            "id": 4,
+            "alumno": "Paola Salgado",
+            "docente": "Profa. Celene",
+            "materia": "Matematicas (MAT)",
+            "motivo": "La alumno comio en clase",
+            "compromiso": "Pendiente de compromiso del tutor.",
+            "fecha": "2026-12-10"
+        }
+    ]
+}

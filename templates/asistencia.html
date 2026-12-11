@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% set active_page = "asistencia" %}
+
+{% block title %}Asistencia - TutorConecta{% endblock %}
+
+{% block content %}
+    {% if tipo == 'Padre de familia' and hijos_disponibles|length > 0 %}
+    <form method="GET" action="{{ url_for('asistencia') }}" class="selector-hijos-box">
+        <label style="font-size: 14px; font-weight: 600; color: #123F78;">👨‍👧‍👦 Seleccionar Hijo(a) a consultar:</label>
+        <select name="hijo" onchange="this.form.submit()">
+            {% for h in hijos_disponibles %}
+                <option value="{{ h }}" {% if h == hijo %}selected{% endif %}>{{ h }}</option>
+            {% endfor %}
+        </select>
+    </form>
+    {% endif %}
+
+    <h2>Control de Asistencias, Faltas y Retardos</h2>
+    <div class="hijo-label">
+        {% if tipo in ['Padre de familia', 'Alumno'] %}
+            Historial de asistencias de: <span style="color: #347FE3;">{{ hijo }}</span> (Grupo: {{ grupo_alumno }})
+        {% else %}
+            Panel de Registro de Asistencia Escolar - Alumno: <span style="color: #347FE3;">{{ hijo }}</span> (Grupo: {{ grupo_alumno }})
+        {% endif %}
+    </div>
+
+    {% if tipo in ['Administrativo', 'Docente'] %}
+    <div class="card">
+        <h3 style="color: #123F78; font-size: 15px; margin-bottom: 10px;">Pasar Lista / Registrar Asistencia Diaria (HU-06)</h3>
+
+        <form method="GET" action="{{ url_for('asistencia') }}" style="margin-bottom: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <label style="font-size: 13px; font-weight: 600;">Seleccionar Alumno:</label>
+            <select name="alumno_sel" onchange="this.form.submit()">
+                {% for alu in alumnos_lista %}
+                    <option value="{{ alu }}" {% if alu == hijo %}selected{% endif %}>{{ alu }}</option>
+                {% endfor %}
+            </select>
+        </form>
+
+        <form action="{{ url_for('asistencia') }}" method="POST" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <input type="hidden" name="accion" value="crear">
+            <input type="hidden" name="alumno_sel" value="{{ hijo }}">
+            <input type="date" name="fecha_sel" value="{{ fecha_hoy }}" required>
+            <select name="estado_sel" required>
+                <option value="" disabled selected>Estado</option>
+                <option value="Asistencia">Asistencia</option>
+                <option value="Falta">Falta</option>
+                <option value="Retardo">Retardo</option>
+            </select>
+            <button type="submit" class="btn">Guardar Registro</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <h3 style="color: #123F78; font-size: 15px; margin-bottom: 12px;">
+            Historial de Registros de: <span style="color: #347FE3;">{{ hijo }}</span>
+        </h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alumno</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        {% if tipo in ['Administrativo', 'Docente'] %}
+                        <th>Acción</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if asistencias %}
+                        {% for item in asistencias %}
+                        <tr>
+                            <td style="font-weight: 600; color: #333;">{{ item.alumno }}</td>
+                            <td>{{ item.fecha }}</td>
+                            <td><span class="badge {{ item.estado }}">{{ item.estado }}</span></td>
+                            {% if tipo in ['Administrativo', 'Docente'] %}
+                            <td>
+                                <form method="POST" action="{{ url_for('asistencia') }}" style="display: inline;">
+                                    <input type="hidden" name="accion" value="eliminar">
+                                    <input type="hidden" name="asist_id" value="{{ item.id }}">
+                                    <button type="submit" class="btn-delete">Quitar</button>
+                                </form>
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="{% if tipo in ['Administrativo', 'Docente'] %}4{% else %}3{% endif %}" style="color: #777; padding: 15px;">
+                                Sin asistencias registradas aún.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,411 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background-color: #E4F2FF;
+    color: #333;
+    flex-direction: row;
+}
+
+/* ==========================================
+   BARRA LATERAL (MENÚ)
+   ========================================== */
+.sidebar {
+    width: 230px;
+    background: linear-gradient(180deg, #123F78 0%, #1d4e89 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    flex-shrink: 0;
+}
+
+.sidebar .brand {
+    font-size: 19px;
+    font-weight: 600;
+    padding: 0 20px 18px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-toggle {
+    display: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.sidebar nav {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    padding: 11px 20px;
+    color: #e2eeff;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: #347FE3;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar nav a.logout-link {
+    margin-top: 25px;
+    color: #ffb3b3;
+}
+
+.sidebar nav a.logout-link:hover {
+    background-color: rgba(220, 53, 69, 0.25);
+    color: #ffffff;
+}
+
+/* ==========================================
+   CONTENIDO PRINCIPAL Y HEADER
+   ========================================== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-y: auto;
+}
+
+header {
+    background-color: white;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(18, 63, 120, 0.06);
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.header-title {
+    font-size: 18px;
+    color: #123F78;
+    font-weight: 600;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.notif-bell-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #123F78;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background-color: #F0F4F8;
+    transition: all 0.2s ease;
+}
+
+.notif-bell-link:hover {
+    background-color: #E4F2FF;
+    color: #347FE3;
+}
+
+.badge-count {
+    background-color: #FF4D4D;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+}
+
+.container {
+    padding: 26px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    color: #123F78;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.hijo-label {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   TARJETAS, FORMULARIOS Y ALERTAS
+   ========================================== */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(18, 63, 120, 0.06);
+}
+
+.selector-hijos-box {
+    background: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(18, 63, 120, 0.04);
+    border-left: 5px solid #347FE3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.selector-hijos-box select {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #347FE3;
+    font-size: 13px;
+    font-weight: 600;
+    color: #123F78;
+    outline: none;
+    cursor: pointer;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #347FE3;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.btn {
+    background: #347FE3;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #123F78;
+}
+
+.btn-dark {
+    background: #123F78;
+}
+
+.btn-dark:hover {
+    background: #347FE3;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-delete:hover {
+    background-color: #b02a37;
+}
+
+/* Alertas Flash */
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* ==========================================
+   TABLAS RESPONSIVAS
+   ========================================== */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 13px;
+}
+
+th {
+    background-color: #E4F2FF;
+    color: #123F78;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #f9fbfd;
+}
+
+tr {
+    border-bottom: 1px solid #eee;
+}
+
+/* Badges */
+.badge {
+    padding: 4px 10px;
+    border-radius: 5px;
+    color: white;
+    font-weight: 600;
+    font-size: 11px;
+    display: inline-block;
+}
+
+.Asistencia { background-color: #28a745; }
+.Falta { background-color: #dc3545; }
+.Retardo { background-color: #ffc107; color: black; }
+
+.badge-pendiente { background-color: #fff3cd; color: #856404; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-realizada { background-color: #d4edda; color: #155724; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-norealizada { background-color: #f8d7da; color: #721c24; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+
+/* Grid de inicio */
+.grid-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+}
+
+.card-menu {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: #123F78;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(18, 63, 120, 0.05);
+    transition: 0.2s;
+    border: 1px solid #eaeaea;
+}
+
+.card-menu:hover {
+    background-color: #347FE3;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* ==========================================
+   RESPONSIVE MÓVILES
+   ========================================== */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 12px 15px;
+    }
+
+    .sidebar .brand {
+        padding: 0 0 10px 0;
+        border-bottom: none;
+    }
+
+    .menu-toggle {
+        display: inline-block;
+    }
+
+    .sidebar nav {
+        display: none;
+        margin-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        padding-top: 8px;
+    }
+
+    .sidebar nav.open {
+        display: flex;
+    }
+
+    .sidebar nav a.logout-link {
+        margin-top: 8px;
+    }
+
+    header {
+        padding: 12px 16px;
+    }
+
+    .container {
+        padding: 16px 12px;
+    }
+}

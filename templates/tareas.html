@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% set active_page = "tareas" %}
+
+{% block title %}Tareas y Actividades - TutorConecta{% endblock %}
+
+{% block content %}
+    {% if tipo == 'Padre de familia' and hijos_disponibles|length > 0 %}
+    <form method="GET" action="{{ url_for('tareas') }}" class="selector-hijos-box">
+        <label style="font-size: 14px; font-weight: 600; color: #123F78;">👨‍👧‍👦 Seleccionar Hijo(a) a consultar:</label>
+        <select name="hijo" onchange="this.form.submit()">
+            {% for h in hijos_disponibles %}
+                <option value="{{ h }}" {% if h == hijo %}selected{% endif %}>{{ h }}</option>
+            {% endfor %}
+        </select>
+    </form>
+    {% endif %}
+
+    <h2>Tareas y Actividades {% if tipo == 'Padre de familia' %}- Hijo(a): <span style="color:#347FE3;">{{ hijo }}</span>{% endif %}</h2>
+
+    {% if tipo in ['Docente', 'Administrativo'] %}
+    <div class="card form-grid">
+        <h3 style="color: #123F78; font-size: 15px; margin-bottom: 12px;">
+            Registrar Tarea para {{ materia if materia else 'Grupo' }}
+        </h3>
+        <form method="POST" action="{{ url_for('tareas') }}">
+            <input type="hidden" name="accion" value="crear">
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Asignar a Grupo o Alumno:</label>
+            <select name="destinatario" id="destinatario_sel" onchange="toggleGrupoDestino()" required>
+                <option value="Grupo General">Todo un Grupo (General)</option>
+                {% for alumno in alumnos_lista %}
+                    <option value="{{ alumno }}">{{ alumno }}</option>
+                {% endfor %}
+            </select>
+
+            <div id="grupo_destino_box">
+                <label style="font-size: 12px; font-weight: 600; color: #123F78;">Grupo Escolar Destino:</label>
+                <select name="grupo_destino">
+                    <option value="Todos">Todos los grupos</option>
+                    {% for g in grupos_disponibles %}
+                    <option value="{{ g }}">Grupo {{ g }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Descripción de la tarea:</label>
+            <input type="text" name="titulo" placeholder="Descripción de la tarea..." required>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Fecha de entrega (solo hoy o fechas futuras):</label>
+            <input type="date" name="fecha_entrega" min="{{ fecha_hoy }}" value="{{ fecha_hoy }}" required>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Estado inicial:</label>
+            <select name="estado" required>
+                <option value="Por entregar">Por entregar</option>
+                <option value="Realizada">Realizada</option>
+                <option value="No realizada">No realizada</option>
+            </select>
+
+            <button type="submit" class="btn btn-dark" style="margin-top: 6px;">Guardar Tarea</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div>
+        {% if tareas %}
+            {% for tarea in tareas %}
+            <div class="card" style="display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 12px;">
+                <div>
+                    <h4 style="color: #123F78; font-size: 14px; font-weight: 600;">
+                        {{ tarea.materia }}
+                        <span style="color: #347FE3; font-size: 12px;">
+                            ({{ tarea.get('destinatario', 'Grupo General') }}{% if tarea.get('destinatario') == 'Grupo General' and tarea.get('grupo_destino') %} - {{ tarea.get('grupo_destino') }}{% endif %})
+                        </span>
+                    </h4>
+                    <p style="color: #555; font-size: 13px; margin-top: 3px;">{{ tarea.titulo }} (Entrega: <b>{{ tarea.fecha_entrega }}</b>)</p>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    {% if tarea.get('estado') == 'Realizada' %}
+                        <span class="badge-realizada">Realizada</span>
+                    {% elif tarea.get('estado') == 'No realizada' %}
+                        <span class="badge-norealizada">No realizada</span>
+                    {% else %}
+                        <span class="badge-pendiente">Por entregar</span>
+                    {% endif %}
+
+                    {% if tipo in ['Docente', 'Administrativo'] %}
+                    <form method="POST" action="{{ url_for('tareas') }}" style="display: inline-flex; gap: 5px; align-items: center;">
+                        <input type="hidden" name="accion" value="actualizar">
+                        <input type="hidden" name="tarea_id" value="{{ tarea.id }}">
+                        <select name="nuevo_estado" onchange="this.form.submit()" style="padding: 5px; font-size: 12px;">
+                            <option value="" disabled selected>Cambiar estado...</option>
+                            <option value="Por entregar">Por entregar</option>
+                            <option value="Realizada">Realizada</option>
+                            <option value="No realizada">No realizada</option>
+                        </select>
+                    </form>
+
+                    <form method="POST" action="{{ url_for('tareas') }}" style="display: inline;">
+                        <input type="hidden" name="accion" value="eliminar">
+                        <input type="hidden" name="tarea_id" value="{{ tarea.id }}">
+                        <button type="submit" class="btn-delete">Quitar</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="card">
+                <p style="color: #777; font-size: 13px;">No hay tareas asignadas por el momento.</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function toggleGrupoDestino() {
+        var sel = document.getElementById("destinatario_sel");
+        var box = document.getElementById("grupo_destino_box");
+        if (sel && box) {
+            box.style.display = (sel.value === "Grupo General") ? "block" : "none";
+        }
+    }
+</script>
+{% endblock %}

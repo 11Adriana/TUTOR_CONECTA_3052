@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TutorConecta{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="brand">
+            <span>TutorConecta</span>
+            <button type="button" class="menu-toggle" onclick="document.getElementById('sidebar-nav').classList.toggle('open')">☰</button>
+        </div>
+        <nav id="sidebar-nav">
+            <a href="{{ url_for('bienvenida') }}" class="{% if active_page == 'bienvenida' %}active{% endif %}">Inicio</a>
+            <a href="{{ url_for('calificaciones') }}" class="{% if active_page == 'calificaciones' %}active{% endif %}">Calificaciones</a>
+            <a href="{{ url_for('tareas') }}" class="{% if active_page == 'tareas' %}active{% endif %}">Tareas</a>
+            <a href="{{ url_for('asistencia') }}" class="{% if active_page == 'asistencia' %}active{% endif %}">Asistencia</a>
+            <a href="{{ url_for('avisos') }}" class="{% if active_page == 'avisos' %}active{% endif %}">Avisos</a>
+            <a href="{{ url_for('calendario') }}" class="{% if active_page == 'calendario' %}active{% endif %}">Calendario</a>
+            <a href="{{ url_for('reportes') }}" class="{% if active_page == 'reportes' %}active{% endif %}">Reportes</a>
+            {% if tipo == 'Administrativo' %}
+            <a href="{{ url_for('usuarios') }}" class="{% if active_page == 'usuarios' %}active{% endif %}">Usuarios</a>
+            <a href="{{ url_for('respaldo') }}">Respaldo BD</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}" class="logout-link">Cerrar sesión</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <span class="header-title">Menú</span>
+            <div class="header-right">
+                <a href="{{ url_for('notificaciones') }}" class="notif-bell-link">
+                    <span>🔔</span>
+                    <span>Notificaciones</span>
+                    {% if total_notif and total_notif > 0 %}
+                        <span class="badge-count">{% if total_notif > 3 %}3+{% else %}{{ total_notif }}{% endif %}</span>
+                    {% endif %}
+                </a>
+                <div style="font-size: 13px; color: #123F78; font-weight: 600;">
+                    {{ usuario }} ({{ tipo }})
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, msg in messages %}
+                        <div class="alert alert-{{ category }}">{{ msg }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

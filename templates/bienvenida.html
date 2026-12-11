@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% set active_page = "bienvenida" %}
+
+{% block title %}Panel Principal - TutorConecta{% endblock %}
+
+{% block content %}
+    {% if tipo == 'Padre de familia' and hijos_disponibles|length > 0 %}
+    <form method="GET" action="{{ url_for('bienvenida') }}" class="selector-hijos-box">
+        <label style="font-size: 14px; font-weight: 600; color: #123F78;">👨‍👧‍👦 Seleccionar Hijo(a) a consultar:</label>
+        <select name="hijo" onchange="this.form.submit()">
+            {% for h in hijos_disponibles %}
+                <option value="{{ h }}" {% if h == hijo %}selected{% endif %}>{{ h }}</option>
+            {% endfor %}
+        </select>
+    </form>
+    {% endif %}
+
+    <div class="card">
+        <h2 style="font-size: 22px; margin-bottom: 8px;">¡Bienvenido, {{ usuario }}!</h2>
+        <p style="color: #555; font-size: 14px;">
+            {% if tipo == 'Docente' %}
+                Panel Docente - Asignatura: <b>{{ materia }}</b>
+            {% elif tipo == 'Padre de familia' %}
+                Portal de Tutor - Consultando a: <b style="color: #347FE3;">{{ hijo }}</b> | Grupo: <b>{{ grupo }}</b>
+            {% elif tipo == 'Administrativo' %}
+                Panel de Administración Escolar - TutorConecta
+            {% else %}
+                Panel general del sistema TutorConecta. Alumno: <b>{{ usuario }}</b> | Grupo: <b>{{ grupo }}</b>
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="grid-menu">
+        <a href="{{ url_for('calificaciones') }}" class="card-menu">Calificaciones</a>
+        <a href="{{ url_for('asistencia') }}" class="card-menu">Asistencia</a>
+        <a href="{{ url_for('avisos') }}" class="card-menu">Avisos</a>
+        <a href="{{ url_for('tareas') }}" class="card-menu">Tareas</a>
+        <a href="{{ url_for('calendario') }}" class="card-menu">Calendario</a>
+        <a href="{{ url_for('reportes') }}" class="card-menu">Reportes</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% set active_page = "calificaciones" %}
+
+{% block title %}Calificaciones - TutorConecta{% endblock %}
+
+{% block content %}
+    <h2>Gestión de Calificaciones y Observaciones</h2>
+
+    {% if tipo == 'Padre de familia' and hijos_disponibles|length > 1 %}
+    <form method="GET" action="{{ url_for('calificaciones') }}" class="selector-hijos-box">
+        <label style="font-size: 14px; font-weight: 600; color: #123F78;">👨‍👧‍👦 Seleccionar Hijo(a):</label>
+        <select name="hijo" onchange="this.form.submit()">
+            {% for h in hijos_disponibles %}
+                <option value="{{ h }}" {% if h == hijo %}selected{% endif %}>{{ h }}</option>
+            {% endfor %}
+        </select>
+    </form>
+    {% endif %}
+
+    {% if tipo in ['Docente', 'Administrativo'] %}
+        <div class="hijo-label">
+            {% if tipo == 'Docente' %}
+                Panel Docente - Asignatura exclusiva: <span style="color: #347FE3;">{{ materia_sel }}</span>
+            {% else %}
+                Panel Administrativo - Captura grupal por materia: <span style="color: #347FE3;">{{ materia_sel }}</span>
+            {% endif %}
+        </div>
+
+        <!-- FILTROS DE MATERIA (ADMIN) Y GRUPO -->
+        <div class="card">
+            <form method="GET" action="{{ url_for('calificaciones') }}" style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+                {% if tipo == 'Administrativo' %}
+                <div>
+                    <label style="font-size: 13px; font-weight: 600; color: #123F78;">Materia:</label>
+                    <select name="materia_sel" onchange="this.form.submit()">
+                        {% for mat in materias_oficiales %}
+                            <option value="{{ mat }}" {% if mat == materia_sel %}selected{% endif %}>{{ mat }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+
+                <div>
+                    <label style="font-size: 13px; font-weight: 600; color: #123F78;">Filtrar por Grupo:</label>
+                    <select name="grupo" onchange="this.form.submit()">
+                        <option value="Todos" {% if grupo_filtro == 'Todos' %}selected{% endif %}>Todos los grupos</option>
+                        {% for g in grupos_disponibles %}
+                            <option value="{{ g }}" {% if grupo_filtro == g %}selected{% endif %}>Grupo {{ g }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </form>
+        </div>
+
+        <!-- TABLA GRUPAL PARA GUARDAR A TODOS LOS ALUMNOS (BUG-02 y BUG-03) -->
+        <div class="card">
+            <h3 style="color: #123F78; font-size: 16px; margin-bottom: 14px;">
+                Captura de Calificaciones - {{ materia_sel }}
+            </h3>
+            <form method="POST" action="{{ url_for('calificaciones') }}">
+                <input type="hidden" name="accion" value="guardar_todos">
+                <input type="hidden" name="materia_obj" value="{{ materia_sel }}">
+                <input type="hidden" name="grupo_filtro" value="{{ grupo_filtro }}">
+                <input type="hidden" name="total_filas" value="{{ filas_materia|length }}">
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="text-align: left;">Alumno</th>
+                                <th>Grupo</th>
+                                <th>1er Parcial</th>
+                                <th>2do Parcial</th>
+                                <th>3er Parcial</th>
+                                <th>Promedio</th>
+                                <th style="text-align: left;">Observaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if filas_materia|length == 0 %}
+                            <tr>
+                                <td colspan="7" style="color: #777; padding: 20px;">No hay alumnos registrados en este grupo.</td>
+                            </tr>
+                            {% else %}
+                                {% for fila in filas_materia %}
+                                <tr>
+                                    <td style="text-align: left; font-weight: 600; color: #333;">
+                                        {{ fila.alumno }}
+                                        <input type="hidden" name="alumno_{{ loop.index0 }}" value="{{ fila.alumno }}">
+                                    </td>
+                                    <td>{{ fila.grupo }}</td>
+                                    <td>
+                                        <input type="number" step="0.1" min="0" max="10" name="p1_{{ loop.index0 }}"
+                                               value="{{ '' if fila.p1 is none else fila.p1 }}" placeholder="-" style="width: 72px; text-align: center;">
+                                    </td>
+                                    <td>
+                                        <input type="number" step="0.1" min="0" max="10" name="p2_{{ loop.index0 }}"
+                                               value="{{ '' if fila.p2 is none else fila.p2 }}" placeholder="-" style="width: 72px; text-align: center;">
+                                    </td>
+                                    <td>
+                                        <input type="number" step="0.1" min="0" max="10" name="p3_{{ loop.index0 }}"
+                                               value="{{ '' if fila.p3 is none else fila.p3 }}" placeholder="-" style="width: 72px; text-align: center;">
+                                    </td>
+                                    <td style="font-weight: 600; color: #123F78;">{{ fila.promedio }}</td>
+                                    <td style="text-align: left;">
+                                        <input type="text" name="obs_{{ loop.index0 }}" value="{{ fila.observacion }}"
+                                               placeholder="Observación de desempeño..." style="width: 100%; min-width: 180px;">
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if filas_materia|length > 0 %}
+                <div style="margin-top: 16px;">
+                    <button type="submit" class="btn btn-dark">Guardar Todas las Calificaciones</button>
+                </div>
+                {% endif %}
+            </form>
+        </div>
+
+        <!-- BOLETA COMPLETA SOLO PARA CONSULTA DEL ADMINISTRATIVO -->
+        {% if tipo == 'Administrativo' %}
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                <h3 style="color: #123F78; font-size: 16px;">Consulta de Boleta Completa: <span style="color: #347FE3;">{{ hijo }}</span> (Grupo {{ grupo_alumno }})</h3>
+                <form method="GET" action="{{ url_for('calificaciones') }}">
+                    <input type="hidden" name="materia_sel" value="{{ materia_sel }}">
+                    <input type="hidden" name="grupo" value="{{ grupo_filtro }}">
+                    <select name="hijo" onchange="this.form.submit()">
+                        {% for alu in alumnos_lista %}
+                            <option value="{{ alu }}" {% if alu == hijo %}selected{% endif %}>{{ alu }}</option>
+                        {% endfor %}
+                    </select>
+                </form>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="text-align: left;">Materia</th>
+                            <th>1er Parcial</th>
+                            <th>2do Parcial</th>
+                            <th>3er Parcial</th>
+                            <th>Promedio</th>
+                            <th style="text-align: left;">Observaciones del Docente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in calificaciones %}
+                        <tr>
+                            <td style="text-align: left; font-weight: 600;">{{ item.materia }}</td>
+                            <td>{{ '—' if item.p1 is none else item.p1 }}</td>
+                            <td>{{ '—' if item.p2 is none else item.p2 }}</td>
+                            <td>{{ '—' if item.p3 is none else item.p3 }}</td>
+                            <td style="font-weight: 600; color: #123F78;">{{ item.promedio }}</td>
+                            <td style="text-align: left; font-size: 12px; color: #555; font-style: italic;">{{ item.observacion if item.observacion else 'Sin observaciones.' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+    {% else %}
+        <!-- VISTA DE ALUMNO Y PADRE DE FAMILIA (BOLETA COMPLETA) -->
+        <div class="hijo-label">
+            {% if tipo == 'Padre de familia' %}
+                Boleta oficial de tu hijo(a): <span style="color: #347FE3;">{{ hijo }}</span> (Grupo: {{ grupo_alumno }})
+            {% else %}
+                Boleta de calificaciones: <span style="color: #347FE3;">{{ hijo }}</span> (Grupo: {{ grupo_alumno }})
+            {% endif %}
+        </div>
+
+        {% if tipo == 'Padre de familia' %}
+        <div class="card">
+            <h3 style="color: #123F78; font-size: 15px; margin-bottom: 12px;">Fortalezas Socioemocionales y Compromiso Familiar</h3>
+            <form action="{{ url_for('socioemocional') }}" method="POST" style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="text" name="f1" value="{{ fortalezas[0] if fortalezas|length > 0 else '' }}" placeholder="Fortaleza 1 (ej. Dedicada)" required style="flex: 1; min-width: 180px;">
+                    <input type="text" name="f2" value="{{ fortalezas[1] if fortalezas|length > 1 else '' }}" placeholder="Fortaleza 2 (ej. Entusiasta)" required style="flex: 1; min-width: 180px;">
+                    <input type="text" name="f3" value="{{ fortalezas[2] if fortalezas|length > 2 else '' }}" placeholder="Compromiso del Tutor" required style="flex: 1; min-width: 180px;">
+                </div>
+                <button type="submit" class="btn" style="width: fit-content;">Guardar Fortalezas y Compromiso</button>
+            </form>
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="text-align: left;">Materia</th>
+                            <th>1er Parcial</th>
+                            <th>2do Parcial</th>
+                            <th>3er Parcial</th>
+                            <th>Promedio</th>
+                            <th style="text-align: left;">Observaciones del Docente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if calificaciones|length == 0 %}
+                        <tr>
+                            <td colspan="6" style="color: #777; padding: 20px;">Aún no hay calificaciones registradas para este alumno.</td>
+                        </tr>
+                        {% else %}
+                            {% for item in calificaciones %}
+                            <tr>
+                                <td style="text-align: left; font-weight: 600; color: #333;">{{ item.materia }}</td>
+                                <td>{{ '—' if item.p1 is none else item.p1 }}</td>
+                                <td>{{ '—' if item.p2 is none else item.p2 }}</td>
+                                <td>{{ '—' if item.p3 is none else item.p3 }}</td>
+                                <td style="font-weight: 600; color: #123F78;">{{ item.promedio }}</td>
+                                <td style="text-align: left; font-size: 12px; color: #555; font-style: italic;">
+                                    {{ item.observacion if item.observacion else 'Sin observaciones.' }}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {% if tipo == 'Padre de familia' %}
+        <div class="card">
+            <h3 style="color: #123F78; font-size: 15px;">Enviar Mensaje de Motivación a {{ hijo }}</h3>
+            <form action="{{ url_for('calificaciones') }}" method="POST">
+                <input type="hidden" name="hijo_destino" value="{{ hijo }}">
+                <textarea name="mensaje_motivacion" rows="3" placeholder="Escribe un mensaje de ánimo..." required style="width: 100%; margin-top: 8px;">{{ mensaje }}</textarea>
+                <button type="submit" class="btn" style="margin-top: 10px;">Enviar Mensaje</button>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if tipo == 'Alumno' and mensaje %}
+        <div class="card" style="border-left: 4px solid #347FE3; background-color: #f0f7ff;">
+            <h3 style="color: #123F78; font-size: 15px;">Mensaje de Apoyo de tu Tutor:</h3>
+            <p style="font-size: 14px; color: #333; margin-top: 5px; font-style: italic;">"{{ mensaje }}"</p>
+        </div>
+        {% endif %}
+    {% endif %}
+{% endblock %}

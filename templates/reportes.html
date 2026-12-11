@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% set active_page = "reportes" %}
+
+{% block title %}Reportes de Conducta - TutorConecta{% endblock %}
+
+{% block content %}
+    <h2>Reportes de Conducta e Incidencias</h2>
+
+    {% if tipo == 'Padre de familia' and hijos_disponibles|length > 0 %}
+    <form method="GET" action="{{ url_for('reportes') }}" class="selector-hijos-box">
+        <label style="font-size: 14px; font-weight: 600; color: #123F78;">👨‍👧‍👦 Seleccionar Hijo(a) a consultar:</label>
+        <select name="hijo" onchange="this.form.submit()">
+            {% for h in hijos_disponibles %}
+                <option value="{{ h }}" {% if h == hijo %}selected{% endif %}>{{ h }}</option>
+            {% endfor %}
+        </select>
+    </form>
+    {% endif %}
+
+    {% if tipo in ['Docente', 'Administrativo'] %}
+    <div class="card form-grid">
+        <h3 style="color: #123F78; font-size: 15px; margin-bottom: 10px;">Registrar Reporte de Conducta (HU-13)</h3>
+        <form method="POST" action="{{ url_for('reportes') }}">
+            <input type="hidden" name="accion" value="crear">
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Alumno:</label>
+            <select name="alumno_sel" required>
+                {% for alu in alumnos_lista %}
+                <option value="{{ alu }}">{{ alu }}</option>
+                {% endfor %}
+            </select>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Asignatura / Materia:</label>
+            <input type="text" value="{{ materia if materia else 'General' }}" readonly style="background-color: #f1f5f9; font-weight: 600;">
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Motivo de la incidencia:</label>
+            <textarea name="motivo" rows="2" placeholder="Describe la falta o conducta observada..." required></textarea>
+
+            <label style="font-size: 12px; font-weight: 600; color: #123F78;">Fecha:</label>
+            <input type="date" name="fecha" value="{{ fecha_hoy }}" required>
+
+            <button type="submit" class="btn btn-dark">Guardar Reporte</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <h3 style="color: #123F78; font-size: 15px; margin-bottom: 10px;">Historial de Reportes</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="text-align: left;">Alumno</th>
+                        <th>Materia</th>
+                        <th>Docente</th>
+                        <th style="text-align: left;">Motivo</th>
+                        <th style="text-align: left;">Compromiso del Tutor</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if reportes %}
+                        {% for r in reportes %}
+                        <tr>
+                            <td style="text-align: left; font-weight: 600;">{{ r.alumno }}</td>
+                            <td>{{ r.materia }}</td>
+                            <td>{{ r.docente }}</td>
+                            <td style="text-align: left;">{{ r.motivo }}</td>
+                            <td style="text-align: left;">
+                                <div style="font-style: italic; color: #347FE3; margin-bottom: 6px;">{{ r.compromiso }}</div>
+                                {% if tipo == 'Padre de familia' %}
+                                <form method="POST" action="{{ url_for('reportes') }}" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                    <input type="hidden" name="accion" value="compromiso">
+                                    <input type="hidden" name="reporte_id" value="{{ r.id }}">
+                                    <input type="text" name="compromiso" placeholder="Escribe tu compromiso como tutor..." required style="flex: 1; min-width: 180px;">
+                                    <button type="submit" class="btn">Guardar</button>
+                                </form>
+                                {% endif %}
+                            </td>
+                            <td>{{ r.fecha }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #777; padding: 15px;">Sin reportes registrados.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}
